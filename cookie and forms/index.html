@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Form - Save to Cookies</title>
+<style>
+   body { font-family: system-ui, sans-serif; max-width: 450px; margin: 40px auto; padding: 20px; }
+</style>
+</head>
+<body>
+  <h2>User Registration Form</h2>
+  <form id="userForm">
+    <div class="group">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" required placeholder="Enter your name" />
+    </div>
+
+    <div class="group">
+      <label for="age">Age</label>
+      <input type="number" id="age" min="1" max="120" required placeholder="Enter your age" />
+    </div>
+
+    <div class="group">
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" required placeholder="e.g. +977-9800000000" />
+    </div>
+
+    <div class="group">
+      <label for="email">Email</label>
+      <input type="email" id="email" required placeholder="you@example.com" />
+    </div>
+
+    <div class="group">
+      <label for="city">City</label>
+      <input type="text" id="city" placeholder="Enter your city" />
+    </div>
+
+    <div class="group">
+      <label for="gender">Gender</label>
+      <select id="gender">
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+
+    <button type="submit">Save to Cookies & View Profile</button>
+  </form>
+
+  <div class="nav">
+    <a href="profile.html">Go to Saved Data Page →</a>
+  </div>
+
+  <script>
+    // Helper function to set a cookie with expiration in days
+    function setCookie(name, value, days) {
+      const date = new Date();
+      date.setTime(date.getTime() + 2 * 60 * 1000);
+      const expires = "expires=" + date.toUTCString();
+      // encodeURIComponent safely handles spaces and special characters
+      document.cookie = `${name}=${encodeURIComponent(value)}; ${expires}; path=/; SameSite=Lax`;
+    }
+
+    document.getElementById("userForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      // Store individual fields or a single JSON object in cookies
+      const userData = {
+        name: document.getElementById("name").value.trim(),
+        age: document.getElementById("age").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        city: document.getElementById("city").value.trim(),
+        gender: document.getElementById("gender").value
+      };
+// Save entire object as one cookie valid for 2 minutes
+setCookie("userProfile", JSON.stringify(userData), 2);
+
+      // Redirect to the second page
+      window.location.href = "profile.html";
+    });
+  </script>
+</body>
+</html>

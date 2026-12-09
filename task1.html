@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>To print the 9 for the 10 times</title>
+    </head>
+    <body>
+        <h1>Press the Ctrl & y to display the 9 for the 10 times.</h1>
+        <p id="demo"></p>
+    <script>
+        document.addEventListener("keydown",function(event){
+            if(event.ctrlKey && event.key.toLowerCase() ==="y"){
+                document.getElementById("demo").innerHTML="9".repeat(10);
+            }
+        })
+    </script>
+    </body>
+</html>
+
+

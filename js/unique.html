@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Remove the duplicates
+        </title>
+    </head>
+    <body>
+        <h1>
+            Remove the duplicates array
+        </h1>
+        <input type="text" id="input" placeholder="Enter the array">
+        <button onclick="Duplicates()">Duplicates</button>
+        <div id="output"></div>
+    </body>
+    <script>
+        function Duplicates(){
+            let str = document.getElementById("input").value.split(",").map(item => item.trim());
+            let uniqueNumber = [...new Set(str)];
+            document.getElementById("output").innerHTML = "The duplicates are removed: " + uniqueNumber.join(", ");
+        }
+    </script>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saved User Data</title>
+  <style>
+     body { font-family: system-ui, sans-serif; max-width: 450px; margin: 40px auto; padding: 20px; }
+  </style>
+  </head>
+<body>
+  <h2>Saved Cookie Details</h2>
+  <div id="output" class="card">Loading...</div>
+
+  <div class="actions">
+    <a href="index.html">← Edit / Back to Form</a>
+    <button id="clearBtn">Delete Cookie</button>
+  </div>
+
+  <script>
+    // Helper function to read a cookie by name
+    function getCookie(name) {
+      const cookieArr = document.cookie.split(";");
+      for (let cookie of cookieArr) {
+        const [key, val] = cookie.trim().split("=");
+        if (key === name) {
+          return decodeURIComponent(val);
+        }
+      }
+      return null;
+    }
+
+    // Helper function to delete a cookie
+    function deleteCookie(name) {
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;`;
+    }
+
+    function renderProfile() {
+      const output = document.getElementById("output");
+      const rawCookie = getCookie("userProfile");
+
+      if (!rawCookie) {
+        output.innerHTML = "<p>Sorry it's more than 2 minutes cookies expired</p>";
+        return;
+      }
+
+      const data = JSON.parse(rawCookie);
+      output.innerHTML = `
+        <div class="row"><span class="label">Name:</span> ${data.name}</div>
+        <div class="row"><span class="label">Age:</span> ${data.age}</div>
+        <div class="row"><span class="label">Phone:</span> ${data.phone}</div>
+        <div class="row"><span class="label">Email:</span> ${data.email}</div>
+        <div class="row"><span class="label">City:</span> ${data.city || "N/A"}</div>
+        <div class="row"><span class="label">Gender:</span> ${data.gender}</div>
+      `;
+    }
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      deleteCookie("userProfile");
+      renderProfile();
+    });
+
+    renderProfile();
+  </script>
+</body>
+</html>

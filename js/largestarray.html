@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+     <head>
+            <title>
+                Largest Array
+            </title>
+        </head>
+    <body>
+        <h1>Find the largest array</h1>
+        <input type="text" id="number" placeholder="Enter the number">
+        <button onclick="LargestNumber()">Largest Number</button>
+        <div id="output"></div>
+    </body>
+    <script>
+       function LargestNumber(){
+         let numbers = document.getElementById("number").value.split(",").map(Number);
+         let Largest = Math.max(...numbers);
+         document.getElementById("output").innerHTML = "The largest number is: " + Largest;
+       }
+
+    </script>
+</html>

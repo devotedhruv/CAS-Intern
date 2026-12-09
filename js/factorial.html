@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Factorial Using Loop</title>
+</head>
+<body>
+
+    <h1>Find factorial of a number</h1>
+
+    <input type="number" id="input" placeholder="Enter the number">
+
+    <button onclick="Factorial()">Find the factorial</button>
+
+    <div id="output"></div>
+
+    <script>
+        function Factorial() {
+
+            let n = Number(document.getElementById("input").value);
+
+            function find(n) {
+                let fact = 1;
+
+                for (let i = 1; i <= n; i++) {
+                    fact = fact * i;
+                }
+
+                return fact;
+            }
+
+            let results = find(n);
+
+            document.getElementById("output").innerHTML =
+                "The factorial is: " + results;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ABC Bank</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>ABC Bank Management System</h1>
+
+    <h2>Customer Registration</h2>
+
+    <form id="customerForm">
+
+        <label>Customer ID:</label>
+        <input type="number" id="customerId" required>
+
+        <label>Full Name:</label>
+        <input type="text" id="customerName" required>
+
+        <label>Phone Number:</label>
+        <input type="tel" id="phone" required>
+
+        <label>Initial Balance:</label>
+        <input type="number" id="balance" min="0" required>
+
+        <button type="submit">Register Customer</button>
+
+    </form>
+
+    <div id="message"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
