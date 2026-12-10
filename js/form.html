@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        input {
+            display: block;
+            padding: 10px;
+            margin: 8px 0;
+            width: 280px;
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+
+        .success {
+            color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Registration Form</h1>
+
+    <form id="myForm">
+
+        <label>Full Name:</label>
+        <input type="text" id="name" placeholder="Enter your name">
+        <div id="nameError" class="error"></div>
+
+        <label>Email:</label>
+        <input type="text" id="email" placeholder="Enter your email">
+        <div id="emailError" class="error"></div>
+
+        <label>Password:</label>
+        <input type="password" id="password" placeholder="Enter password">
+        <div id="passwordError" class="error"></div>
+
+        <label>Age:</label>
+        <input type="number" id="age" placeholder="Enter your age">
+        <div id="ageError" class="error"></div>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <div id="output"></div>
+
+    <script>
+
+        document.getElementById("myForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let password = document.getElementById("password").value;
+            let age = document.getElementById("age").value;
+
+            let isValid = true;
+
+            // Clear previous errors
+            document.getElementById("nameError").textContent = "";
+            document.getElementById("emailError").textContent = "";
+            document.getElementById("passwordError").textContent = "";
+            document.getElementById("ageError").textContent = "";
+            document.getElementById("output").textContent = "";
+
+            // 1. Required field validation
+            if (name === "") {
+                document.getElementById("nameError").textContent =
+                    "Name is required!";
+                isValid = false;
+            }
+
+            // 2. Special character validation
+            else if (/[^a-zA-Z ]/.test(name)) {
+                document.getElementById("nameError").textContent =
+                    "Name must not contain numbers or special characters!";
+                isValid = false;
+            }
+
+            // 3. Email validation
+            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (email === "") {
+                document.getElementById("emailError").textContent =
+                    "Email is required!";
+                isValid = false;
+            }
+            else if (!emailPattern.test(email)) {
+                document.getElementById("emailError").textContent =
+                    "Please enter a valid email!";
+                isValid = false;
+            }
+
+            // 4. Password length validation
+            if (password === "") {
+                document.getElementById("passwordError").textContent =
+                    "Password is required!";
+                isValid = false;
+            }
+            else if (password.length < 8) {
+                document.getElementById("passwordError").textContent =
+                    "Password must be at least 8 characters!";
+                isValid = false;
+            }
+
+            // 5. Number validation
+            if (age === "") {
+                document.getElementById("ageError").textContent =
+                    "Age is required!";
+                isValid = false;
+            }
+            else if (!Number.isInteger(Number(age)) ||
+                     Number(age) < 1 || Number(age) > 120) {
+                document.getElementById("ageError").textContent =
+                    "Please enter a valid age between 1 and 120!";
+                isValid = false;
+            }
+
+            // Final result
+            if (isValid) {
+                document.getElementById("output").textContent =
+                    "Registration successful!";
+                document.getElementById("output").className = "success";
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

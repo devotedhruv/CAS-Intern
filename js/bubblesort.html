@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            Bubble Sort
+        </title>
+    </head>
+    <body>
+        <h1>Sorting Using Bubble Sort</h1>
+        <input type="text" id="input" placeholder="Enter the random number">
+        <button onclick="BubbleSort()">Sort the element</button>
+        <div id="output">
+        </div>
+    </body>
+    <script>
+        function BubbleSort(){
+            let number = document.getElementById("input").value.split(",").map(Number);
+            for(let i=0;i<number.length;i++){
+                for(let j=0;j<number.length-1-i;j++){
+                    if(number[j] > number[j+1]){
+                        let temp = number[j];
+                        number[j] = number[j+1];
+                        number[j+1] = temp;
+                    }
+                }
+    
+            }
+
+            document.getElementById("output").innerHTML = "The sorted numbers are: " + number;
+        }
+    </script>
+</html>

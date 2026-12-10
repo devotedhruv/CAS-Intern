@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Factorial Using Loop</title>
+    <title>Factorial Using Loop & Recursion</title>
 </head>
 <body>
 
@@ -10,16 +10,25 @@
 
     <input type="number" id="input" placeholder="Enter the number">
 
-    <button onclick="Factorial()">Find the factorial</button>
+    <button onclick="FactorialLoops()">
+        Find factorial using loops
+    </button>
+
+    <button onclick="Recursion()">
+        Find factorial using recursion
+    </button>
 
     <div id="output"></div>
 
     <script>
-        function Factorial() {
+
+        // Factorial using Loop
+        function FactorialLoops() {
 
             let n = Number(document.getElementById("input").value);
 
             function find(n) {
+
                 let fact = 1;
 
                 for (let i = 1; i <= n; i++) {
@@ -32,8 +41,30 @@
             let results = find(n);
 
             document.getElementById("output").innerHTML =
-                "The factorial is: " + results;
+                "Factorial using loop: " + results;
         }
+
+
+        // Factorial using Recursion
+        function Recursion() {
+
+            let n = Number(document.getElementById("input").value);
+
+            function find(n) {
+
+                if (n === 0 || n === 1) {
+                    return 1;
+                }
+
+                return n * find(n - 1);
+            }
+
+            let results = find(n);
+
+            document.getElementById("output").innerHTML =
+                "Factorial using recursion: " + results;
+        }
+
     </script>
 
 </body>

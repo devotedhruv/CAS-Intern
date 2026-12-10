@@ -1,0 +1,5 @@
+{
+    "chat.disableAIFeatures": false,
+    "editor.inlineSuggest.enabled": true,
+    "github.copilot.nextEditSuggestions.enabled": false
+}

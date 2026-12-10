@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Flatten Array Example</title>
+    </head>
+<body>
+    <h1>Flatten Array Using Logic</h1>
+    <p>Click the button to flatten the array.</p>
+    <p>The array is: [1, 2, [3, 4], 5, [6, 7, [8, 9]]]</p>
+    <button onclick="flattenArray()">Flatten Array</button>
+    <p id="result"></p>
+    <script>
+        function flattenArray() {
+            const arr = [1, 2, [3, 4], 5, [6, 7, [8, 9]]];
+            const flattened = [];
+            function flatten(input) {
+                for (let i = 0; i < input.length; i++) {
+                    if (Array.isArray(input[i])) {
+                        flatten(input[i]);
+                    } else {
+                        flattened.push(input[i]);
+                    }
+                }
+            }
+            flatten(arr);
+            document.getElementById("result").innerHTML = "Flattened Array: [" +    flattened + "]";
+        }
+    </script>
+</body> 
+</html>
